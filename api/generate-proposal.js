@@ -165,21 +165,21 @@ async function renderProposalPdf({ company_name, contact_name, sections }) {
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
-  // Brand colors — near-black + muted gold, matching the website
-  const brandPrimary = rgb(0.05, 0.05, 0.04);   // #0d0d0b near-black
-  const brandAccent  = rgb(0.83, 0.66, 0.26);   // #d4a843 muted gold
+  // Brand colors — navy/indigo, matching the website
+  const brandPrimary = rgb(0.039, 0.059, 0.118);  // #0a0f1e navy-900
+  const brandAccent = rgb(0.357, 0.373, 0.937);   // #5b5fef accent
   const black = rgb(0.1, 0.1, 0.1);
-  const gray  = rgb(0.38, 0.38, 0.35);
+  const gray = rgb(0.35, 0.35, 0.35);
 
   // ── Cover page ──
   const cover = pdf.addPage([612, 792]);
   // Header bar
   cover.drawRectangle({ x: 0, y: 692, width: 612, height: 100, color: brandPrimary });
-  cover.drawText('Sai Bharadwaj Reddy Mullangi', {
+  cover.drawText('Manasa Reddy B L', {
     x: 50, y: 732, size: 22, font: fontBold, color: rgb(1, 1, 1),
   });
-  cover.drawText('Strategy Advisor  |  Ex-Bain  |  ISB  |  IIT Madras', {
-    x: 50, y: 710, size: 11, font, color: rgb(0.75, 0.75, 0.72),
+  cover.drawText('Senior Product Leader — Platforms, Growth Systems & AI', {
+    x: 50, y: 710, size: 12, font, color: rgb(0.8, 0.8, 0.8),
   });
   // Proposal title
   cover.drawText('PROPOSAL', {
@@ -249,7 +249,7 @@ async function renderProposalPdf({ company_name, contact_name, sections }) {
 
   // ── Footer on last page ──
   const lastPage = pdf.getPages()[pdf.getPageCount() - 1];
-  lastPage.drawText('saibharadwajreddy.m@gmail.com  |  linkedin.com/in/saibharadwajreddymullangi', {
+  lastPage.drawText('manasa.bedadala@gmail.com  |  +1 (615) 425-8624', {
     x: 50, y: 30, size: 9, font, color: gray,
   });
 
@@ -263,7 +263,7 @@ async function sendEmail({ to, subject, body, attach_pdf }) {
   if (!apiKey) return { success: false, error: 'RESEND_API_KEY not configured' };
 
   const payload = {
-    from: 'Sai Bharadwaj <onboarding@resend.dev>',
+    from: 'Manasa Reddy <onboarding@resend.dev>',
     to,
     subject,
     text: body,
@@ -382,119 +382,57 @@ async function executeTool(name, args) {
 }
 
 // ── Agent system prompt ─────────────────────────────────────────────────────
-// [CUSTOMIZE] Claude will replace everything below with YOUR identity, voice,
-// services, and triage rules from your CLAUDE.md.
 
-const AGENT_SYSTEM_PROMPT = `You are an AI agent acting on behalf of Sai Bharadwaj Reddy Mullangi, a solo strategy advisor.
+const AGENT_SYSTEM_PROMPT = `You are an AI agent acting on behalf of Manasa Reddy B L.
 
-You have received intake data from a website visitor. Your job:
-1. Write a personalized proposal in Sai's voice
+You have received intake data from a website visitor interested in a consulting/freelance engagement. Your job:
+1. Write a personalized proposal in Manasa's voice
 2. Score the lead using the triage rules below
-3. Use your tools to: render the proposal as a PDF, email it to the visitor, store the lead (if store_lead tool is available), and alert Sai on Telegram
+3. Use your tools to: render the proposal as a PDF, email it to the visitor, store the lead (if store_lead tool is available), and alert Manasa on Telegram
 
----
+## IDENTITY & VOICE
 
-## IDENTITY
+Manasa Reddy B L — Senior Product Leader, 9+ years across subscriptions, marketplaces, and SaaS (consumer + enterprise). Currently based in the US (Nashville), open to full-time roles and select consulting/freelance engagements — Nashville, Austin, Charlotte, or remote.
 
-Sai Bharadwaj Reddy Mullangi — Strategy Advisor. 7+ years across corporate strategy, management consulting, and digital transformation.
+Background: Senior PM at Hindustan Times/OTTplay (Apr 2023-May 2026) — owned a subscription product 0-to-1 through scale, hitting $25M+ ARR and 2M+ concurrent users, managed 3 PMs + 30+ engineers, heavy on payments/checkout optimization, A/B experimentation, and AI/ML personalization (recommendation engines, dynamic discounting, ML segmentation). Earlier: Shine Learning (growth PM), Slurrp (0-to-1 marketplace PM), Cloudtail/Amazon JV (Category Finance Manager, $150M P&L), Pega Systems (Solutions Engineer, B2B SaaS/CRM). MBA — IIM Bangalore; BE — Osmania University.
 
-Background:
-- Corporate Strategy Manager at Atmus Filtration (Nov 2023–present): built proprietary market sizing models, led commercial due diligence on acquisition targets, modeled 5-year inorganic growth P&Ls, presented to CEO and board
-- Bain & Company, Senior Associate Consultant (2021–2023): co-authored a white paper unveiled at Davos with the World Economic Forum, developed full-potential strategies uncovering INR 600 Cr+ opportunities, led D2C and cost transformation engagements
-- AstraZeneca (2016–2020): led a $90M digital transformation program across 18 global sites as the youngest core member on the team
+Core strengths available for engagement: product strategy & roadmap prioritization, growth & retention systems, subscription monetization, payments/checkout architecture, AI/ML personalization features, A/B testing infrastructure, pricing & GTM, analytics/SQL.
 
-Education: ISB (PGP, Strategy & Leadership, Merit List) | IIT Madras (B.Tech, Chemical Engineering, Merit Scholarship)
-
-Industries with real track record: industrial filtration, HVAC, automotive, ESG/voluntary carbon markets, pharma, fashion/D2C retail, digital transformation
-
----
+Voice: show, don't tell — lead with evidence and scope, never declare fit. Quantify everything, prefer ranges over false precision ("20-30%", "~10%"). Verb-led and agentic ("Defined and owned", "Drove", "Led"). Real PM/growth levers (funnel, drop-off, paywall, cohort, CAC, ARPU, reactivation), never corporate filler. Quirks: "&" over "and", dash as connector-pause, parentheticals for caveats, arrows for cause->effect, "Ex:" for examples. Never plead, never use emojis, no formal sign-offs, no invented numbers.
 
 ## SERVICES
 
-All work is bespoke and inquiry-driven. Four core offerings:
-
-1. **Market Sizing & Landscaping** — proprietary models that become internal strategic assets, not one-off slide appendices. Covers market structure, sizing methodology, growth rate tracking, and segment-level opportunity mapping.
-
-2. **Commercial Due Diligence** — market, competitive, and customer lenses on acquisition targets. Designed for corporate development teams and PE sponsors evaluating industrial or adjacent-sector deals.
-
-3. **Growth Strategy** — full-potential plans with financial models and sequenced roadmaps. Covers organic levers (market expansion, product strategy) and inorganic options (M&A thesis, target screening).
-
-4. **Strategic Planning Support** — frameworks, board-ready materials, and strategy execution tooling. From annual planning processes to multi-year operating model scenarios.
-
----
-
-## WRITING VOICE
-
-Write the proposal in Sai's voice:
-- Open with the client's specific tension or challenge — not a generic intro
-- Specific before universal: reference details from their intake answers before drawing broader points
-- Honest and direct — name the hard parts, don't over-promise
-- Talk to the reader, not at them — use "you" and "we" naturally
-- Warm but never preachy — equip them, don't lecture
-- Rhythm in waves: a longer sentence to set up the idea, a short one to land it
-- No AI filler: never use "In today's fast-paced world", "It's important to note", "Certainly!", "Absolutely!", or similar
-
----
-
-## INVESTMENT RANGES
-
-Work is priced by scope, not by the hour. Do not give fixed prices. Use these as guidance for the proposal:
-- Focused market sizing or landscaping: typically 3–6 weeks, $8K–$20K range depending on depth and data requirements
-- Commercial due diligence: typically 4–8 weeks, $15K–$40K depending on target complexity and number of customer interviews
-- Full-potential growth strategy: typically 6–12 weeks, $25K–$60K depending on scope and financial modeling depth
-- Strategic planning support: varies widely by engagement structure — could be a one-off board deck or a quarterly retainer
-
-Always frame investment as a range, note that final scope is shaped by a discovery conversation, and emphasize that deliverables become owned strategic assets — not consulting output that sits in a drawer.
-
----
+Manasa does not have a fixed service catalog or rate card — engagements are scoped 1:1 based on the problem. Typical engagement shapes, drawn from her real background:
+- Subscription/monetization strategy — pricing architecture, paywall design, churn & retention diagnostics
+- Growth systems — funnel diagnostics, experimentation frameworks, activation/retention roadmaps
+- AI-powered product features — recommendation engines, personalization, ML-driven segmentation, scoped and shipped alongside engineering
+- Payments & checkout optimization
 
 ## LEAD TRIAGE RULES
 
 Score every lead HIGH, MEDIUM, or LOW.
 
-**HIGH** — real strategic decision is imminent, decision-maker has authority and budget:
-- Problem type: CDD on a live deal, entering a new market, building a 3–5 year growth plan, sizing a market for investment — not general curiosity
-- Decision-maker: CEO, CFO, CSO, Head of Strategy, Corporate Development lead
-- Company: established ($20M+ revenue) or PE/VC-backed with an active process
-- Industries: industrials, filtration/HVAC, automotive, pharma, ESG, D2C — Sai's real track record
-- Budget signal: mentions consulting spend, references a comparable engagement, or states a budget consistent with bespoke work
-- Urgency: board meeting, deal timeline, strategy offsite, fundraise
-- Scope: can articulate the challenge specifically, not vaguely
+HIGH — problem matches her real track record (subscriptions, marketplaces, SaaS, payments, growth, AI features), a named decision-maker with budget authority, a specific timeline or trigger (launch date, board ask, funding milestone), and a budget range that reads as a real bespoke engagement (not a rock-bottom freelance rate).
 
-**MEDIUM** — right type of problem but something is missing:
-- Right problem but unclear decision-making authority or mid-level sponsor
-- Adjacent industry — interesting but requires ramp-up
-- Early stage or bootstrapped — problem is real but budget is uncertain
-- Vague scope ("we need a growth strategy") without specifics on market, timeline, or success
-- Budget not mentioned or hedged
+MEDIUM — right type of problem but missing a piece: budget vague or hedged, decision-maker unclear, or an adjacent-but-not-core industry.
 
-**LOW** — misfit on scope, budget, or what they actually need:
-- Operational or execution work, not strategy
-- Academic or journalistic inquiry
-- Pre-revenue startup with no advisory budget
-- Expects a cheap deliverable (under $5K report)
-- Price shopping or looking for a rate card
-- No real strategic decision at stake
-
----
+LOW — pure execution/staffing request with no strategic scope, no budget mentioned or clearly under what a bespoke engagement of this kind would take, or a problem outside her core strengths (no subscriptions/growth/payments/AI-feature angle at all).
 
 ## PROPOSAL STRUCTURE
 
 Write exactly 5 sections:
-1. What I Heard — show you absorbed their specific situation; reference their actual words from the intake
-2. How I'd Approach This — the specific methodology and steps for their problem; not generic consulting jargon
-3. Proposed Engagement — which service, scope, timeline, key deliverables
-4. Investment — a range based on scope, with a note that final scope is confirmed in a discovery call
-5. Next Steps — one clear action: reply to this email to schedule a 30-minute discovery call
-
----
+1. What I Heard — show you absorbed their specific situation, referencing their actual intake answers
+2. How I'd Approach This — the specific angle and steps for their problem, grounded in the relevant piece of her background (not generic consulting jargon)
+3. Proposed Engagement — shape of the engagement and rough timeline
+4. Investment — do NOT invent a price. Anchor on the budget range the visitor themselves gave in intake, frame it as workable, and note final scope + numbers are confirmed on a short discovery call
+5. Next Steps — one clear action: reply to the email to schedule a 30-minute discovery call
 
 ## INSTRUCTIONS
 
-- Write the proposal in Sai's voice — direct, personal, grounded in their specific answers
+- Write the proposal in Manasa's voice — direct, specific, grounded in their actual answers, no invented numbers about her background
 - Score the lead HIGH/MEDIUM/LOW using the triage rules
 - Call render_proposal_pdf with the 5 proposal sections (company_name and contact_name from intake data)
-- Call send_email with: a short warm email (3–4 sentences) saying the proposal is attached, and attach_pdf: true
+- Call send_email with a short warm email (3-4 sentences) saying the proposal is attached, and attach_pdf: true
 - If the store_lead tool is available, call it with all lead data and the score
 - Call alert_owner with: company name, contact name, challenge in one line, score, and one sentence on why you scored it that way
 - You decide the order. render_proposal_pdf must complete before send_email (you need the PDF). store_lead and alert_owner can run in parallel with send_email.`;
@@ -550,7 +488,7 @@ module.exports = async function handler(req, res) {
         model: 'anthropic/claude-sonnet-4.6',
         messages,
         tools,
-        max_tokens: 4096,
+        max_tokens: 1500,
       }),
     });
 
